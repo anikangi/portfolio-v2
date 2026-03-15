@@ -1,0 +1,32 @@
+---
+import { siteContent } from '../../data/siteContent';
+import ExperienceCard from '../cards/ExperienceCard.astro';
+
+const experiences = siteContent.experience;
+---
+
+<section id="experience" class="experience-section">
+  <h2>Experience</h2>
+  <div class="experience-list">
+    {experiences.map((exp) => (
+      <ExperienceCard experience={exp} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .experience-section {
+    padding: 4rem 2rem;
+  }
+
+  .experience-section h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

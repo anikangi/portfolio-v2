@@ -1,0 +1,33 @@
+---
+import { siteContent } from '../../data/siteContent';
+
+const landing = siteContent.landing;
+---
+
+<section id="home" class="landing-section">
+  <h1>{landing.greeting}</h1>
+  <p class="one-liner">{landing.oneLiner}</p>
+</section>
+
+<style>
+  .landing-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+    padding: 4rem 2rem;
+  }
+
+  .landing-section h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .one-liner {
+    font-size: 1.25rem;
+    max-width: 800px;
+    color: #666;
+  }
+</style>
