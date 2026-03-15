@@ -1,0 +1,68 @@
+---
+import type { ProjectItem } from '../../types/content';
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+
+<div class="project-card">
+  <h3>{project.title}</h3>
+  {project.description && (
+    <p class="description">{project.description}</p>
+  )}
+  {project.oneLiner && (
+    <p class="one-liner">{project.oneLiner}</p>
+  )}
+  <div class="links">
+    {project.link && (
+      <a href={project.link} target="_blank" rel="noopener noreferrer">View Project</a>
+    )}
+    {project.github && (
+      <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    )}
+  </div>
+</div>
+
+<style>
+  .project-card {
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background: #f9f9f9;
+  }
+
+  .project-card h3 {
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  .description {
+    margin-bottom: 0.5rem;
+    color: #555;
+  }
+
+  .one-liner {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .links a {
+    color: #0066cc;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>

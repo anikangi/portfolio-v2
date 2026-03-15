@@ -1,0 +1,90 @@
+---
+import { siteContent } from '../../data/siteContent';
+
+const contact = siteContent.contact;
+---
+
+<section id="contact" class="contact-section">
+  <h2>Contact</h2>
+  <div class="contact-content">
+    <p class="tagline">{contact.tagline}</p>
+    <p class="email">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </p>
+    <div class="social-links">
+      {contact.links.github && (
+        <a href={contact.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          GitHub
+        </a>
+      )}
+      {contact.links.linkedin && (
+        <a href={contact.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          LinkedIn
+        </a>
+      )}
+      {contact.links.instagram && (
+        <a href={contact.links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          Instagram
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .contact-section h2 {
+    margin-bottom: 2rem;
+  }
+
+  .contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .tagline {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .email {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .email a {
+    color: #0066cc;
+    text-decoration: none;
+  }
+
+  .email a:hover {
+    text-decoration: underline;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    padding: 0.5rem 1rem;
+    border: 1px solid #333;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    transition: background 0.2s;
+  }
+
+  .social-links a:hover {
+    background: #333;
+    color: white;
+    text-decoration: none;
+  }
+</style>
